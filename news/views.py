@@ -4,8 +4,8 @@ from django.shortcuts import render
 from .models import Articolo, Giornalista
 # Create your views here.
 
-def index (request):
-    return render(request,"news/index.html")
+def index(request):
+    return render(request, "news/index.html")
 
 """
 def home(request):
@@ -39,7 +39,7 @@ def home(request):
     return HttpResponse("<h1>" + response + "</h1>")
 """
 
-def home(request) :
+def home(request):
     articoli = Articolo.objects.all()
     giornalisti = Giornalista.objects.all()
     context = {"articoli": articoli, "giornalisti": giornalisti}
@@ -56,7 +56,7 @@ def lista_articoli(request, giornalista_id):
     context = {
         'articoli': articoli
     }
-    return render (request, "news/lista_articoli.html", context)
+    return render(request, "news/lista_articoli.html", context)
 
 def queryBase(request):
     # 1. Tutti gli articoli scritti da giornalisti di un certo cognome
@@ -65,9 +65,9 @@ def queryBase(request):
     # 2. Totale articoli
     numero_totale_articoli = Articolo.objects.count()
     
-    # 3. Contare il numero di articoli scritti da un giornalista specifico
-    giornalista_1 = Giornalista.objects.get(id=2)
-    numero_articoli_giornalista_1 = Articolo.objects.filter(giornalista=giornalista_1).count()
+    # 3. Contare il numero di articoli scritti da un giornalista specifico (ID 2)
+    giornalista_2 = Giornalista.objects.get(id=2)
+    numero_articoli_giornalista_2 = Articolo.objects.filter(giornalista=giornalista_2).count()
     
     # 4. Ordinare gli articoli per numero di visualizzazioni in ordine decrescente
     articoli_ordinati = Articolo.objects.order_by('-visualizzazioni')
@@ -114,7 +114,7 @@ def queryBase(request):
         articoli__visualizzazioni__gte=100
     ).distinct()
 
-    # 18. Articoli che soddisfano entrambe le condizioni
+    # 18. Seleziona tutti gli articoli scritti da giornalisti nati dopo il 01/01/1999 E (AND) con almeno 50 visualizzazioni
     data = datetime.date(1999, 1, 1)
     visualizzazioni = 50
     articoli_con_and = Articolo.objects.filter(
@@ -122,13 +122,15 @@ def queryBase(request):
         visualizzazioni__gte=visualizzazioni
     )
 
-    # 19. Articoli che soddisfano almeno una condizione
+    # 19. Seleziona tutti gli articoli scritti da giornalisti nati dopo il 01/01/1999 OPPURE (OR) con al massimo 50 visualizzazioni (<= 50)
     articoli_con_or = Articolo.objects.filter(
         Q(giornalista__anno_di_nascita__gt=data) |
         Q(visualizzazioni__lte=visualizzazioni)
     )
 
-    # 20. Articoli che non hanno giornalisti selezionati
+    # 20. Seleziona tutti gli articoli NON scritti da giornalisti nati prima del 01/01/1999
+    # Il metodo exclude() scarta dal risultato tutti gli oggetti che soddisfano la condizione indicata
+    # (equivale a usare ~Q(...), restituendo quindi gli articoli dei giornalisti nati dal 01/01/1999 in poi)
     articoli_con_not = Articolo.objects.exclude(
         giornalista__anno_di_nascita__lt=data
     )
@@ -137,8 +139,8 @@ def queryBase(request):
     context = {
         'articoli_cognome': articoli_cognome,
         'numero_totale_articoli': numero_totale_articoli,
-        'giornalista_1': giornalista_1,
-        'numero_articoli_giornalista_1': numero_articoli_giornalista_1,
+        'giornalista_2': giornalista_2,
+        'numero_articoli_giornalista_2': numero_articoli_giornalista_2,
         'articoli_ordinati': articoli_ordinati,
         'articoli_senza_visualizzazioni': articoli_senza_visualizzazioni,
         'articolo_piu_visualizzato': articolo_piu_visualizzato,
@@ -158,4 +160,4 @@ def queryBase(request):
         'articoli_con_not': articoli_con_not,
     }
 
-    return render(request, 'query.html', context)
+    return render(request, 'news/query.html', context)
