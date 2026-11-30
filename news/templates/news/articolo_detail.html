@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
 
-{% block title %}
-    {{ articolo.titolo }}
-{% endblock title %}
+{% block title %}{{ articolo.titolo }}{% endblock title %}
 
 {% block content %}
     <h1>{{ articolo.titolo }}</h1>
-    <h3>{{ articolo.contenuto }}</h3>
-    <h5>Autore: {{ articolo.giornalista }}</h5>
+    <p>
+        <strong>Autore:</strong> <a href="{% url 'news:giornalista_detail' articolo.giornalista.pk %}">{{ articolo.giornalista }}</a> <br>
+        <strong>Data:</strong> {{ articolo.data|date:"d/m/Y" }} <br>
+        <strong>Visualizzazioni:</strong> {{ articolo.visualizzazioni }}
+    </p>
+    <hr>
+    {{ articolo.contenuto|linebreaks }}
 {% endblock content %}

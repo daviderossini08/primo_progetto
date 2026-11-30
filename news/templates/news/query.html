@@ -19,12 +19,12 @@
     <p>{{ numero_totale_articoli }}</p>
     <hr>
 
-    <h2>3. Numero di articoli del giornalista con ID 2</h2>
-    {% if giornalista_2 %}
-        <p><strong>Giornalista:</strong> {{ giornalista_2 }}</p>
-        <p><strong>Numero di articoli:</strong> {{ numero_articoli_giornalista_2 }}</p>
+    <h2>3. Numero di articoli del giornalista con ID 1</h2>
+    {% if giornalista_1 %}
+        <p><strong>Giornalista:</strong> {{ giornalista_1 }}</p>
+        <p><strong>Numero di articoli:</strong> {{ numero_articoli_giornalista_1 }}</p>
     {% else %}
-        <p>Non esiste un giornalista con ID 2.</p>
+        <p>Non esiste un giornalista con ID 1.</p>
     {% endif %}
     <hr>
 
@@ -127,7 +127,8 @@
     {% endfor %}
     <hr>
 
-    <h2>16. Articoli pubblicati in un mese di un anno specifico</h2>
+    <h2>16. Articoli pubblicati a gennaio 2023</h2>
+    <p>Mostra gli articoli con data di pubblicazione compresa tra il 1 e il 31 gennaio 2023.</p>
     {% for articolo in articoli_mese_anno %}
         <p>{{ articolo.titolo }} — {{ articolo.data|date:"d/m/Y" }}</p>
     {% empty %}
@@ -135,7 +136,7 @@
     {% endfor %}
     <hr>
 
-    <h2>17. Giornalisti con almeno un articolo con più di 100 visualizzazioni</h2>
+    <h2>17. Giornalisti con almeno un articolo che ha 100 o più visualizzazioni</h2>
     {% for giornalista in giornalisti_con_articoli_popolari %}
         <p>{{ giornalista }}</p>
     {% empty %}
@@ -143,25 +144,28 @@
     {% endfor %}
     <hr>
 
-    <h2>18. Articoli con giornalista nato dopo il 1999 e almeno 50 visualizzazioni</h2>
+    <h2>18. Articoli che soddisfano entrambe le condizioni (AND)</h2>
+    <p>Vengono mostrati gli articoli il cui giornalista è nato dopo il 1 gennaio 1990 e che hanno almeno 50 visualizzazioni. Devono essere vere entrambe le condizioni.</p>
     {% for articolo in articoli_con_and %}
-        <p>{{ articolo.titolo }} — {{ articolo.visualizzazioni }} visualizzazioni</p>
+        <p>{{ articolo.titolo }} — {{ articolo.giornalista }} — {{ articolo.visualizzazioni }} visualizzazioni</p>
     {% empty %}
         <p>Nessun articolo trovato.</p>
     {% endfor %}
     <hr>
 
-    <h2>19. Articoli con giornalista nato dopo il 1999 oppure con al massimo 50 visualizzazioni</h2>
+    <h2>19. Articoli che soddisfano almeno una condizione (OR)</h2>
+    <p>Vengono mostrati gli articoli il cui giornalista è nato dopo il 1 gennaio 1990 oppure che hanno al massimo 50 visualizzazioni. È sufficiente che sia vera una delle due condizioni.</p>
     {% for articolo in articoli_con_or %}
-        <p>{{ articolo.titolo }} — {{ articolo.visualizzazioni }} visualizzazioni</p>
+        <p>{{ articolo.titolo }} — {{ articolo.giornalista }} — {{ articolo.visualizzazioni }} visualizzazioni</p>
     {% empty %}
         <p>Nessun articolo trovato.</p>
     {% endfor %}
     <hr>
 
-    <h2>20. Articoli esclusi i giornalisti nati prima del 1999</h2>
+    <h2>20. Articoli con giornalista nato dal 1 gennaio 1990 in poi (NOT)</h2>
+    <p>La query esclude gli articoli dei giornalisti nati prima del 1 gennaio 1990.</p>
     {% for articolo in articoli_con_not %}
-        <p>{{ articolo.titolo }}</p>
+        <p>{{ articolo.titolo }} — {{ articolo.giornalista }}</p>
     {% empty %}
         <p>Nessun articolo trovato.</p>
     {% endfor %}
